@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>旅遊 App 練習</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica; background-color: #F8FAFC; }
+        .dashboard-gradient { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
+    </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen pb-24 text-left">
+    <div id="app">
+        <div class="dashboard-gradient p-8 pb-14 rounded-b-[40px] text-white shadow-lg">
+            <h1 class="text-2xl font-bold text-white">我的日本之旅</h1>
+            <p class="text-xs opacity-70 mt-1 uppercase tracking-widest">Travel App Practice</p>
+            <div class="mt-6 flex justify-between items-end">
+                <div>
+                    <p class="text-[10px] opacity-60 uppercase font-bold text-white">當前進度</p>
+                    <p class="text-xl font-bold text-white">Day {{ selDay + 1 }} - {{ currentStatus }}</p>
+                </div>
+                <p class="text-3xl font-black italic text-white">0{{ selDay + 1 }}</p>
+            </div>
+        </div>
+
+        <main class="px-5 -mt-6 space-y-4">
+            
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-blue-50">
+                <div class="flex items-center gap-2 mb-3 text-blue-600 font-bold text-xs">
+                    <i class="fa-solid fa-plane"></i> <span>航班動態</span>
+                </div>
+                <div class="flex justify-between items-center text-center">
+                    <div><p class="text-2xl font-black text-slate-700">TPE</p></div>
+                    <div class="flex-1 px-4"><div class="w-full h-[1px] bg-slate-100 relative"><i class="fa-solid fa-plane text-[10px] text-blue-200 absolute -top-[5px] left-1/2"></i></div></div>
+                    <div><p class="text-2xl font-black text-slate-700">KIX</p></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-blue-50">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">今日景點</h3>
+                <div class="space-y-4 text-sm">
+                    <div v-for="evt in schedule[selDay]" class="flex gap-3">
+                        <div class="w-1 h-10 bg-blue-100 rounded-full"></div>
+                        <div>
+                            [span_0](start_span)<p class="font-bold text-slate-800">{{ evt.title }}[span_0](end_span)</p>
+                            [span_1](start_span)<p class="text-xs text-slate-400">{{ evt.desc }}[span_1](end_span)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <nav class="fixed bottom-6 left-5 right-5 h-16 bg-white/90 backdrop-blur rounded-2xl shadow-xl flex justify-around items-center px-4">
+            <button v-for="i in 5" @click="selDay = i-1" :class="selDay === i-1 ? 'text-blue-600 scale-110 font-bold' : 'text-slate-300'" class="transition-all">
+                <span class="text-lg block leading-none">{{ i }}</span>
+                <span class="text-[8px] uppercase">Day</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+        createApp({
+            setup() {
+                const selDay = ref(0);
+                const schedule = [
+                    [span_2](start_span)[{title:'和歌山電鐵', desc:'探訪貓咪站長與圓月島[span_2](end_span)'}],
+                    [span_3](start_span)[{title:'那智瀑布', desc:'欣賞日本第一名瀑[span_3](end_span)'}],
+                    [span_4](start_span)[{title:'賢島巡航', desc:'搭乘遊覽船欣賞海景[span_4](end_span)'}],
+                    [span_5](start_span)[{title:'伊勢神宮', desc:'內宮參拜與商店街逛街[span_5](end_span)'}],
+                    [span_6](start_span)[{title:'歸途', desc:'前往關西機場搭機[span_6](end_span)'}]
+                ];
+                const currentStatus = computed(() => ['出發', '探索', '美景', '文化', '賦歸'][selDay.value]);
+                return { selDay, schedule, currentStatus };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
